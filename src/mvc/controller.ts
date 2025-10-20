@@ -6,10 +6,12 @@ import { UsuarioDao } from 'src/dao/usuarioDao';
 import { Get } from '@nestjs/common';
 import { Param } from '@nestjs/common';
 import { RegisterDto } from './dto/register.dto';
+import {UsuarioCQRS} from 'src/cqrs/usuarioCQRS';
 
 @Controller('auth')
 export class AuthController {
     constructor(
+        private usuarioCQRS: UsuarioCQRS,
         private authService: AuthService,
         private usuarioDao: UsuarioDao,
     ) {}
@@ -24,13 +26,7 @@ export class AuthController {
     
     @Post('insert')
     async insert(@Body() registerDto: RegisterDto) {
-        console.log('DATOS RECIBIDOS EN EL CONTROLADOR:', registerDto);
-
-        if (!registerDto || Object.keys(registerDto).length === 0) {
-            console.error('¡ERROR! El DTO llegó vacío al controlador.');
-        }
-
-        return this.usuarioDao.insert(registerDto);
+        return this.usuarioCQRS.insert(registerDto);
     }
 
 
@@ -49,9 +45,9 @@ export class AuthController {
             return this.usuarioDao.getByEmail(email);
     }
 
-    @Put('update/:id')
-        async update(@Param('id') id: string, @Body() usuario: Usuario){
-            return this.usuarioDao.update(id, usuario);
+    @Put('update/:email')
+        async update(@Param('email') email: string, @Body() datosActualizados:any){
+            return this.usuarioCQRS.update(email, datosActualizados);
     }
 
 }

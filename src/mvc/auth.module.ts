@@ -2,20 +2,21 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { JwtModule } from '@nestjs/jwt';
 import { AuthService } from './auth.service';
-import { AuthController } from './auth.controller';
+import { AuthController } from './controller';
 import { Usuario, UsuarioSchema } from './usuario.schema';
 import { UsuarioDao } from 'src/dao/usuarioDao';
+import { UsuarioCQRS } from 'src/cqrs/usuarioCQRS';
 
 @Module({
     imports: [
         MongooseModule.forFeature([{ name: Usuario.name, schema: UsuarioSchema }]),
         JwtModule.register({
         global: true,
-        secret: 'este_es_un_secreto_temporal', // Cambia esto
+        secret: 'este_es_un_secreto_temporal',
         signOptions: { expiresIn: '60m' },
         }),
     ],
-    providers: [AuthService, UsuarioDao],
+    providers: [AuthService, UsuarioDao, UsuarioCQRS],
     controllers: [AuthController],
 })
 export class AuthModule {}

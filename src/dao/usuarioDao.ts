@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
-import { Usuario } from "src/auth/usuario.schema";
+import { Usuario } from "src/mvc/usuario.schema";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
-import { RegisterDto } from "src/auth/dto/register.dto";
+import { RegisterDto } from "src/mvc/dto/register.dto";
 
 @Injectable()
 export class UsuarioDao{
@@ -24,8 +24,8 @@ export class UsuarioDao{
     return this.usuarioModel.findOne({ email: email }).exec();
     }
 
-    async update(id: string, usuario: Usuario): Promise<Usuario | null> {
-        return this.usuarioModel.findByIdAndUpdate(id, usuario, { new: true }).exec();
+    async update(email: string, updateData): Promise<Usuario | null> {
+        return this.usuarioModel.findOneAndUpdate({ email: email }, updateData, { new: true }).exec();
     }
 
 
