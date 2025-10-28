@@ -11,9 +11,9 @@ export class UsuarioDao{
         @InjectModel(Usuario.name) 
         private readonly usuarioModel: Model<Usuario>
     ){}
-
+    
     async getUsuarios(): Promise<Usuario[]> {
-        return this.usuarioModel.find().exec();
+        return this.usuarioModel.find().lean().exec();
     }
 
     async getById(id: string): Promise<Usuario | null> {

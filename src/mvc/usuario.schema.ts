@@ -8,6 +8,8 @@ export type UsuarioDocument = HydratedDocument<Usuario>;
 @Schema()
 export class Usuario {
 
+    _id: string;
+
     @Prop({ required: true })
     username: string;
     
@@ -16,8 +18,6 @@ export class Usuario {
 
     @Prop({ required: true })
     password: string;
-
-
 
 }
 
