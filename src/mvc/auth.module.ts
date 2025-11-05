@@ -6,9 +6,12 @@ import { AuthController } from './controller';
 import { Usuario, UsuarioSchema } from './usuario.schema';
 import { UsuarioDao } from 'src/dao/usuarioDao';
 import { UsuarioCQRS } from 'src/cqrs/usuarioCQRS';
+import { ApiExternaService } from 'src/apiservice/ApiExternaService';
+import { HttpModule } from '@nestjs/axios';
 
 @Module({
     imports: [
+        HttpModule,
         MongooseModule.forFeature([{ name: Usuario.name, schema: UsuarioSchema }]),
         JwtModule.register({
         global: true,
@@ -16,7 +19,7 @@ import { UsuarioCQRS } from 'src/cqrs/usuarioCQRS';
         signOptions: { expiresIn: '60m' },
         }),
     ],
-    providers: [AuthService, UsuarioDao, UsuarioCQRS],
+    providers: [AuthService, UsuarioDao, UsuarioCQRS, ApiExternaService],
     controllers: [AuthController],
 })
 export class AuthModule {}
