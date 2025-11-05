@@ -1,3 +1,16 @@
+ ## DESCRIPCIÓN DE PROYECTO
+
+Este es un proyecto para la materia de Arquitecturas de software realizado con el framework Nestjs en el que se implementaron distintos patrones de diseño de software.
+
+
+Los patrones de diseño implementados fueron: 
+  MVC, MVVM, MVP, CQRS, DAO y DDD
+
+Este proyecto esta conectado a una base de datos local sencilla en mongoDB, no involucro practicas de seguridad, solo la implementación de los patrones de diseño de software.
+
+
+## Información adicional de Nest.js y el proyecto
+
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
